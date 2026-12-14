@@ -15,5 +15,6 @@ pymodbus>=3.6
 asyncua>=1.1
 yara-python>=4.5
 cryptography>=42.0
+defusedxml>=0.7
 # --- test-only ---
 pytest>=8.0

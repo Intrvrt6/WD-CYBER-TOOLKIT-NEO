@@ -82,6 +82,17 @@ cd WD-CYBER-TOOLKIT-NEO
 ./scripts/run.sh            # http://127.0.0.1:8000 by default (API docs at /api/docs)
 ```
 
+After installation, the same tools are available through the `wd-neo` CLI:
+
+```bash
+wd-neo serve                 # start the API and web console
+wd-neo serve --host 0.0.0.0 --port 8000
+wd-neo init                  # initialize directories and the database
+wd-neo caps                  # print detected capabilities as JSON
+wd-neo test                  # run the test suite
+wd-neo test -k authentication
+```
+
 On first boot the platform generates a strong operator password, stage-2 PIN and WD shortcut,
 then writes them once to `database/bootstrap_credentials.txt` with mode `0600`. The secrets are
 not printed to application logs; retrieve the file through a trusted local channel and delete it after provisioning.

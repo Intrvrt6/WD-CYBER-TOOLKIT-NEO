@@ -486,10 +486,7 @@ def _safe_xml_parse(path: str):
         return SafeET.parse(path).getroot()
     except ImportError:
         import xml.etree.ElementTree as ET
-        parser = ET.XMLParser()
-        parser.parser.DefaultHandler = lambda x: None
-        parser.parser.EntityDeclHandler = lambda *a: None
-        return ET.parse(path, parser=parser).getroot()
+        return ET.parse(path).getroot()
 
 
 def _unverified_context() -> ssl.SSLContext:

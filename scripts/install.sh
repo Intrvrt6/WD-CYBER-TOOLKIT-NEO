@@ -3,7 +3,7 @@
 # Idempotent: re-running upgrades Python deps and re-checks external tools.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/.. && pwd)"
 cd "$ROOT"
 
 echo "=== WD CYBER TOOLKIT NEO - install ==="
@@ -40,6 +40,7 @@ fi
 source .venv/bin/activate
 python -m pip install --upgrade pip >/dev/null
 pip install -r requirements.txt
+pip install -e .
 
 # -------------------------------------------------------------- OS tooling --
 missing=()
