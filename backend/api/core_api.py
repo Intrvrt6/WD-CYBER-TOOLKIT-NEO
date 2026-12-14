@@ -119,8 +119,8 @@ def list_templates(p: Principal = Depends(current_principal)):
 def get_template(template_id: str, p: Principal = Depends(current_principal)):
     try:
         return templates_registry.get(template_id)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+    except KeyError:
+        raise HTTPException(status_code=404, detail="template not found")
 
 
 # ------------------------------------------------------------ authorization --

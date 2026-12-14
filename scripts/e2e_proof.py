@@ -121,8 +121,6 @@ def main() -> int:
         st, _ = call(api, "/api/auth/password", token=token,
                      body={"old_password": password, "new_password": newpass})
         if st == 200:
-            with open("/tmp/wd_e2e_password", "w", encoding="utf-8") as fh:
-                fh.write(newpass)
             print("ok   password rotated (bootstrap requirement)")
         else:
             print(f"warn password rotation returned {st}")

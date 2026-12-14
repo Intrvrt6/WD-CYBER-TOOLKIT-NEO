@@ -35,12 +35,9 @@ const UI = (() => {
   }
 
   function kv(el, pairs, opts) {
-    // Everything is escaped unless the caller explicitly asks for raw markup.
-    // The old "a value starting with < is trusted HTML" rule turned any echoed
-    // target string into live markup; the callers never needed it.
-    const raw = !!(opts && opts.html);
+    // Always escape DOM text before reconstruction to prevent HTML/XSS.
     el.innerHTML = pairs.map(([k, v]) =>
-      `<div class="k">${esc(k)}</div><div class="v">${raw ? (v == null ? '' : v) : esc(v)}</div>`
+      `<div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>`
     ).join('');
   }
 

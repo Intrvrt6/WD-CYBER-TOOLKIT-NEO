@@ -76,7 +76,7 @@ def katana_crawl(body: CrawlIn, p: Principal = Depends(require_stage2_fresh_pass
                  detail={"count": out.get("count"), "available": out.get("available"),
                          "depth": body.depth, "js_crawl": body.js_crawl}, db=db)
     if not out.get("available"):
-        raise HTTPException(status_code=503, detail=out.get("reason", "katana unavailable"))
+        raise HTTPException(status_code=503, detail="katana unavailable")
     out.pop("evidence", None)  # keep the response small; raw output stays in the audit detail
     return out
 
@@ -104,7 +104,7 @@ def nuclei_sqli(body: NucleiIn, p: Principal = Depends(require_stage2_fresh_pass
                  detail={"count": out.get("count"), "available": out.get("available"),
                          "workflow": out.get("used_workflow")}, db=db)
     if not out.get("available"):
-        raise HTTPException(status_code=503, detail=out.get("reason", "nuclei unavailable"))
+        raise HTTPException(status_code=503, detail="nuclei unavailable")
     out.pop("evidence", None)
     return out
 
@@ -125,6 +125,6 @@ def ksubdomain_enum(body: KsubIn, p: Principal = Depends(require_stage2_fresh_pa
     audit.record("integration.ksubdomain.enum", actor=p.username, target=body.domain,
                  detail={"count": out.get("count"), "available": out.get("available")}, db=db)
     if not out.get("available"):
-        raise HTTPException(status_code=503, detail=out.get("reason", "ksubdomain unavailable"))
+        raise HTTPException(status_code=503, detail="ksubdomain unavailable")
     out.pop("evidence", None)
     return out
