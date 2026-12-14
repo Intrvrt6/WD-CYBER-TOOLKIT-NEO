@@ -45,7 +45,16 @@ def enum(domain: str, dict_path: str | None = None, duration_s: int = 90,
     if not b:
         return {"available": False, "reason": "ksubdomain not installed (set WD_KSUBDOMAIN_BIN)",
                 "domain": domain, "subdomains": []}
-    d = Path(dict_path) if dict_path else default_dict()
+    d = None
+    if dict_path:
+        try:
+            candidate = Path(dict_path).resolve()
+            candidate.relative_to(config.SAMPLES_DIR.resolve())
+            d = candidate
+        except (OSError, ValueError):
+            d = None
+    else:
+        d = default_dict()
     if d is None or not d.exists():
         return {"available": False,
                 "reason": "no dictionary found (pass dict_path or add samples/subdomains.txt)",

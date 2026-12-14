@@ -10,6 +10,7 @@ import datetime as dt
 import html
 import io
 import os
+import re
 from typing import Any
 
 from reportlab.lib import colors
@@ -460,7 +461,18 @@ def render(db, assessment_id: str, fmt: str = "pdf", lang: str = "en") -> tuple[
 def save(db, assessment_id: str, fmt: str = "pdf", lang: str = "en") -> str:
     content, _mime, ext = render(db, assessment_id, fmt, lang)
     config.ensure_dirs()
-    path = os.path.join(str(config.REPORT_DIR), f"{assessment_id}_{lang}.{ext}")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", assessment_id):
+        raise ValueError("invalid assessment id")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,16}", lang):
+        raise ValueError("invalid report language")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,16}", ext):
+        raise ValueError("invalid report format")
+    root = config.REPORT_DIR.resolve()
+    path = (root / f"{assessment_id}_{lang}.{ext}").resolve()
+    try:
+        path.relative_to(root)
+    except ValueError:
+        raise ValueError("invalid report path")
     mode = "wb" if isinstance(content, bytes) else "w"
     with open(path, mode, **({} if isinstance(content, bytes) else {"encoding": "utf-8"})) as fh:
         fh.write(content)

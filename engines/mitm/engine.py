@@ -108,6 +108,7 @@ class MITMEngine:
                     c = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
                     c.check_hostname = False
                     c.verify_mode = ssl.CERT_NONE
+                    c.minimum_version = ssl.TLSVersion.TLSv1_2
                     c.minimum_version = proto
                     c.maximum_version = proto
                     with socket.create_connection((host, port), timeout=5) as s:
