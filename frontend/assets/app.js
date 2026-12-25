@@ -99,13 +99,13 @@
     const reg = (h.engines && h.engines.registered) || [];
     const failed = (h.engines && h.engines.failed) || {};
     kv($('#platform-state'), [
-      ['instance', h.instance + ' v' + h.version],
-      ['database', String(h.database || '').split('/').pop()],
-      ['emergency stop', stop.active ? `<span style="color:#fca5a5">ACTIVE (gen ${stop.generation})</span>` : `<span style="color:#22c55e">clear</span>`],
-      ['engines loaded', reg.length + ' / ' + (reg.length + Object.keys(failed).length)],
-      ['engines', reg.join(', ') || 'none'],
-      ['unavailable', Object.entries(failed).map(([k, v]) => k).join(', ') || '–'],
-    ]);
+      ['instance', esc(h.instance) + ' v' + esc(h.version)],
+      ['database', esc(String(h.database || '').split('/').pop())],
+      ['emergency stop', stop.active ? `<span style="color:#fca5a5">ACTIVE (gen ${esc(stop.generation)})</span>` : `<span style="color:#22c55e">clear</span>`],
+      ['engines loaded', esc(reg.length + ' / ' + (reg.length + Object.keys(failed).length))],
+      ['engines', esc(reg.join(', ') || 'none')],
+      ['unavailable', esc(Object.entries(failed).map(([k, v]) => k).join(', ') || '–')],
+    ], { html: true });
     table($('#recent-runs'), [
       { label: 'name', key: 'name' },
       { label: 'module', key: 'module' },
