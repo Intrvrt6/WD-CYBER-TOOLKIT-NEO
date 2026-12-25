@@ -1111,6 +1111,18 @@ class SCADAEngine:
 
         if transcripts:
             state.config["protocol_transcripts"] = transcripts
+        if not evidence:
+            evidence.append({
+                "type": "other",
+                "summary": "No ICS protocol frame was exchanged with any endpoint",
+                "endpoints": [
+                    {"endpoint": e["url"], "protocol": e["protocol"],
+                     "connected": bool(state.connect.get(e["key"], {}).get("connected")),
+                     "reason": next((m for m in missing if m.startswith(e["key"])), "not probed")}
+                    for e in state.eps
+                ],
+                "notes": list(state.notes),
+            })
 
         status = "pass" if found else "fail"
         description = ("; ".join(found) if found else "No ICS protocol could be confirmed on the target set.")

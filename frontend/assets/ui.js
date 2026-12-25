@@ -35,9 +35,10 @@ const UI = (() => {
   }
 
   function kv(el, pairs, opts) {
-    // Always escape DOM text before reconstruction to prevent HTML/XSS.
+    // Escape by default; opts.html is the explicit opt-in for trusted markup.
+    const raw = !!(opts && opts.html);
     el.innerHTML = pairs.map(([k, v]) =>
-      `<div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>`
+      `<div class="k">${esc(k)}</div><div class="v">${raw ? (v == null ? '' : v) : esc(v)}</div>`
     ).join('');
   }
 

@@ -1294,9 +1294,9 @@ class CANEngine:
     @staticmethod
     def _unavailable(check_id: str, title: str, reason: str, source: str,
                      asset: str = "") -> Result:
-        """`unavailable` that keeps the provenance of the mode it ran in."""
+        """`unavailable` keeps source="unavailable"; the attempted mode is kept in data."""
         res = unavailable(check_id, title, reason, asset=asset)
-        res.source = source
+        res.data = {"attempted_source": source}
         return res
 
 
